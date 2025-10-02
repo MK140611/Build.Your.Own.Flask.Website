@@ -1,0 +1,25 @@
+<!-- page that contains the input form -->
+{% extends "base.html" %}
+<!-- extends the file -->
+{% block content %}
+<h2>User Profile</h2>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+<form method="POST">
+<div>
+    <label for="name">Name *:</label>
+    <input type="text" id="name" name="name" required>
+</div>
+<div>
+        <label for="email">Email *:</label>
+         <input type="email" id="email" name="email" required>
+</div>
+<div>
+        <label for="quan">Total Quantity *:</label>
+        <input type="number" id="quan" name="quan" min="1" max="10" required>
+    </div>
+<div>
+        <label for="comments">Comments or Issues:</label>
+        <textarea id="comments" name="comments" rows="4"></textarea>
+  </div>
