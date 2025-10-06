@@ -9,7 +9,10 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 class Profile(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(100), nullable=False)
+    quan = db.Column(db.Integer, nullable=False)
+    comments = db.Column(db.text)
 
 db = SQLAlchemy(app)
 
