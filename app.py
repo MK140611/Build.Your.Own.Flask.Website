@@ -1,12 +1,22 @@
 from flask import Flask, render_template, request, redirect, url_for
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime, timezone
 
 app = Flask(__name__)
 app.secret_key = 'top-secret'
+app.config['SQLAlCHEMY_DATABASE_URI'] = 'sqlite:///guestlist.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+class Profile(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column
+
+db = SQLAlchemy(app)
+
 @app.route('/')
 def index():
     return redirect(url_for('profile'))
 @app.route('/profile', methods=['GET', 'POST'])
-
 def profile():
     if request.method == 'POST':
         name = request.form.get('name', '').strip()
