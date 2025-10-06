@@ -13,5 +13,22 @@
     <p><strong>Accommodations Required:</strong> {{ "Yes" if accommodations else "No" }}</p>
 </div>
 
-<a href="{{ url_for('profile') }}">Create Another Profile</a>
+<!-- Your links -->
+<a href="{{ url_for('profile') }}">Create Another Profile</a><br>
+
+<!-- Seasonal Info Section -->
+<h1>Thanks for filling out the form!</h1>
+<p>The current year is {{ year }}.</p>
+<p>The current month is {{ month }}.</p>
+
+{% if month in ["March", "April", "May"] %}
+    <p>It’s Springtime! 🌸</p>
+{% elif month in ["June", "July", "August"] %}
+    <p>It’s Summer! ☀️</p>
+{% elif month in ["September", "October", "November"] %}
+    <p>It’s Fall! 🍂</p>
+{% else %}
+    <p>It’s Winter! ❄️</p>
+{% endif %}
+
 {% endblock %}
