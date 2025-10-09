@@ -13,6 +13,29 @@ class Profile(db.Model):
     email = db.Column(db.String(100), nullable=False)
     quan = db.Column(db.Integer, nullable=False)
     comments = db.Column(db.text)
+    rel = db.Column(db.String(50), nullable=False)
+    accommodations = db.Column(db.Boonlean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
+
+class Feedback(db.Model):
+    id = db.Column(db.Integer, Primary_key=True)
+    rating = db.Column(db.Integer, primary_key=True)
+    comment = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
+
+    #Create new feedback in database
+    try:
+        new_feedback = Feedback(
+            rating=int(rating),
+            comment=comment_text
+        )
+        db.session.add(new_feedback)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        error = "An error occurred while saving for your feedback. Please try again."
+        return render_template('feedbackForm.html', error=error)
+
 
 db = SQLAlchemy(app)
 
@@ -32,6 +55,23 @@ def profile():
         # Validation
         if not name or not email or not quan or not rel:
             error = "Please fill in all required fields"
+            return render_template('profileForm.html', error=error)
+        
+        #Createe new profile in database
+        try:
+            new_profile = Profile(
+                name=name,
+                email=email,
+                quan=int(quan),
+                comments=comments,
+                rel=rel,
+                accommodations=accommodations
+            )
+            db.session.add(new_profile)
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+            error = "An error occured while saving your profile. Please try again."
             return render_template('profileForm.html', error=error)
         
         return render_template(
