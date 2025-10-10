@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{super()}} - Profile Admin {%endblock%}
+{% block content %}
+<h1> All Profiles</h1>
+<table class="table table-striped" border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Quantity</th>
+        <th>Relationship</th>
+        <th>Accommodations</th>
+        <th>Comments</th>
+        <th>Created At</th>
+    </tr>
+    {% for Profile in Profiles%}
+</table>
