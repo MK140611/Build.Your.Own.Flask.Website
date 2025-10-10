@@ -14,4 +14,16 @@
         <th>Created At</th>
     </tr>
     {% for Profile in Profiles%}
+    <tr>
+        <td>{{ profile.id }}</td>
+        <td>{{ profile.name }}</td>
+        <td>{{ profile.email }}</td>
+        <td>{{ profile.quan }}</td>
+        <td>{{ profile.rel }}</td>
+        <td>{{ profile.accommodations }}</td>
+        <td>{{ profile.comments }}</td>
+        <td>{{ profile.created_at}}</td>
+    </tr>
+    {% endfor %}
 </table>
+{% endblock %}
