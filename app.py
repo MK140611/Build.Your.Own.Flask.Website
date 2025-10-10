@@ -3,45 +3,39 @@ from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone
 
 app = Flask(__name__)
+
 app.secret_key = 'top-secret'
-app.config['SQLAlCHEMY_DATABASE_URI'] = 'sqlite:///guestlist.db'
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///guestlist.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
 
 class Profile(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(100), nullable=False)
     quan = db.Column(db.Integer, nullable=False)
-    comments = db.Column(db.text)
+    comments = db.Column(db.Text)
     rel = db.Column(db.String(50), nullable=False)
-    accommodations = db.Column(db.Boonlean, default=False)
+    accommodations = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
 
 class Feedback(db.Model):
-    id = db.Column(db.Integer, Primary_key=True)
-    rating = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.Integer, primary_key=True)
+    rating = db.Column(db.Integer, nullable=False)
     comment = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
 
-    #Create new feedback in database
-    try:
-        new_feedback = Feedback(
-            rating=int(rating),
-            comment=comment_text
-        )
-        db.session.add(new_feedback)
-        db.session.commit()
-    except Exception as e:
-        db.session.rollback()
-        error = "An error occurred while saving for your feedback. Please try again."
-        return render_template('feedbackForm.html', error=error)
+with app.app_context():
+    db.create_all()
 
 
-db = SQLAlchemy(app)
 
 @app.route('/')
 def index():
     return redirect(url_for('profile'))
+
 @app.route('/profile', methods=['GET', 'POST'])
 def profile():
     if request.method == 'POST':
@@ -85,3 +79,13 @@ def profile():
         )
     
     return render_template('profileForm.html')
+
+@app.route('/admin/profiles')
+def admin_profiles():
+    profiles = Profile.query.all()
+    return render_template('admin_profiles.html', profiles=profiles)
+
+@app.route('/admin/feedback')
+def admin_feedback():
+    feedbacks = Feedback.query.all()
+    return render_template('admin_feedback.html', feedbacks=feedbacks)
