@@ -8,3 +8,12 @@
     {% block content %}{% endblock %}
 </body>
 </html>
+
+<body>
+    <nav>
+        <a href="{{ url_for('profile') }}">Profile Form</a> |
+        <a href="{{ url_for('feedback') }}">Feedback Form</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>

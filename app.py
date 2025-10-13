@@ -31,6 +31,24 @@ with app.app_context():
     db.create_all()
 
 
+@app.route('/feedback', methods=['GET', 'POST'])
+def feedback():
+    if request.method == 'POST':
+        rating = request.form.get('rating', '').strip()
+        feedback = request.form.get('feedback', '').strip()
+
+    if not rating:
+        error = "Please provide a rating"
+        return render_template('feedbackForm.html', error=error)
+    
+    return render_template(
+        'feedbackSuccess.html',
+        rating=rating,
+        feedback=feedback
+)
+
+    return render_template('feedbackForm.html')
+
 
 @app.route('/')
 def index():
