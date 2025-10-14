@@ -32,10 +32,3 @@ label {
     display: inline-block;
     width: 120px;
 }
-
-element {
-  background-image: url('https://www.bing.com/ck/a?!&&p=05dab06aedd55104b83ad23f642c51206a5ccb818483c72225be86e08bf28078JmltdHM9MTc2MDQwMDAwMA&ptn=3&ver=2&hsh=4&fclid=13b75160-efb3-6930-00f6-4729ee446852&u=a1L2ltYWdlcy9zZWFyY2g_cT13ZWJzaXRlK2JhY2tncm91bmQmaWQ9NzEzMjU0OTQ2MDBFQjlGRUU3QjA3MTU5NDRDMUMwN0RCOEY5QzNCMiZGT1JNPUlBQ0ZJUg&ntb=1');
-  background-size: cover;
-  background-repeat: no-repeat; 
-  background-position: center; 
-}
