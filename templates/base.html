@@ -4,13 +4,12 @@
     <title>Guest List</title>
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    {% block content %}{% endblock %}
-</body>
-</html>
+
 
 <body>
     <nav>
+        <a href="{{ url_for('admin_profiles')}}">Admin Profile</a>
+        <a href="{{url_for('admin_feedback')}}">Admin Feedback</a>
         <a href="{{ url_for('profile') }}">Profile Form</a> |
         <a href="{{ url_for('feedback') }}">Feedback Form</a>
     </nav>

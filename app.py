@@ -37,15 +37,16 @@ def feedback():
         rating = request.form.get('rating', '').strip()
         feedback = request.form.get('feedback', '').strip()
 
-    if not rating:
-        error = "Please provide a rating"
-        return render_template('feedbackForm.html', error=error)
+        if not rating:
+            error = "Please provide a rating"
+            return render_template('feedbackForm.html', error=error)
     
-    return render_template(
-        'feedbackSuccess.html',
-        rating=rating,
-        feedback=feedback
-)
+        return render_template(
+            'feedbackSuccess.html',
+            rating=rating,
+            feedback=feedback
+        )
+
 
     return render_template('feedbackForm.html')
 
@@ -69,7 +70,7 @@ def profile():
             error = "Please fill in all required fields"
             return render_template('profileForm.html', error=error)
         
-        #Createe new profile in database
+        #Create new profile in database
         try:
             new_profile = Profile(
                 name=name,
@@ -101,9 +102,10 @@ def profile():
 @app.route('/admin/profiles')
 def admin_profiles():
     profiles = Profile.query.all()
-    return render_template('admin_profiles.html', profiles=profiles)
+    return render_template('admin_profile.html', profiles=profiles)
 
 @app.route('/admin/feedback')
 def admin_feedback():
     feedbacks = Feedback.query.all()
     return render_template('admin_feedback.html', feedbacks=feedbacks)
+
