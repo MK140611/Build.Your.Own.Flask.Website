@@ -35,16 +35,28 @@ with app.app_context():
 def feedback():
     if request.method == 'POST':
         rating = request.form.get('rating', '').strip()
-        feedback = request.form.get('feedback', '').strip()
+        comment = request.form.get('feedback', '').strip()
 
         if not rating:
             error = "Please provide a rating"
             return render_template('feedbackForm.html', error=error)
-    
+        try:
+            new_feedback = Feedback(
+                rating=rating,
+                comment=comment,
+                
+            )
+            db.session.add(new_feedback)
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+            error = "An error occured while saving your profile. Please try again."
+            return render_template('profileForm.html', error=error)
+
         return render_template(
             'feedbackSuccess.html',
             rating=rating,
-            feedback=feedback
+            comment=comment
         )
 
 
