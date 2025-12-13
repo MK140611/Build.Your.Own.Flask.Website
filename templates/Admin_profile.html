@@ -8,7 +8,7 @@
         <th>Name</th>
         <th>Email</th>
         <th>Quantity</th>
-        <th>Relationship</th>
+        <th>Topic</th>
         <th>Accommodations</th>
         <th>Comments</th>
         <th>Created At</th>
@@ -27,3 +27,6 @@
     {% endfor %}
 </table>
 {% endblock %}
+
+<nav><br><br>
+<a href="{{ url_for('admin_profiles_appendComments') }}">Append to Comments</a></nav>

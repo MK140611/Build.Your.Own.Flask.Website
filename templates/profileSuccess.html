@@ -2,19 +2,19 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2 class="success">Profile Saved Successfully!</h2>
+<h2 class="success">Blog Saved Successfully!</h2>
 <div>
     <h3>Your Profile Information:</h3>
     <p><strong>Name:</strong> {{ name }}</p>
     <p><strong>Email:</strong> {{ email }}</p>
-    <p><strong>How many are you bringing???:</strong> {{ quan }}</p>
-    <p><strong>Got any comments...?:</strong> {{ comments if comments else "Not provided" }}</p>
-    <p><strong>How do I know you?:</strong> {{ rel }}</p>
-    <p><strong>Do Ya need help? Required:</strong> {{ "Yes" if accommodations else "No" }}</p>
+    <p><strong>Number of Blogs:</strong> {{ quan }}</p>
+    <p><strong>Commentary?:</strong> {{ comments if comments else "Not provided" }}</p>
+    <p><strong>Topic:</strong> {{ rel }}</p>
+    <p><strong>Will you be back?:</strong> {{ "Yes" if accommodations else "No" }}</p>
 </div>
 
 <!-- Your links -->
-<a href="{{ url_for('profile') }}">Create Another Profile</a><br>
+<a href="{{ url_for('profile') }}">Create Another Blog</a><br>
 
 <!-- Seasonal Info Section -->
 <h1>Thanks for filling out the form!</h1>

@@ -69,6 +69,7 @@ def index():
 
 @app.route('/profile', methods=['GET', 'POST'])
 def profile():
+    
     if request.method == 'POST':
         name = request.form.get('name', '').strip()
         email = request.form.get('email', '').strip()
@@ -99,6 +100,8 @@ def profile():
             error = "An error occured while saving your profile. Please try again."
             return render_template('profileForm.html', error=error)
         
+
+        
         return render_template(
             'profileSuccess.html',
             name=name,
@@ -110,6 +113,8 @@ def profile():
         )
     
     return render_template('profileForm.html')
+
+    
 
 @app.route('/admin/profiles')
 def admin_profiles():
